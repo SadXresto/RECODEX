@@ -1,0 +1,37 @@
+name: Import RECODEX source tree
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-source.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/recodex-source.zip "https://recodex-download-ar6qha-preview.freebuff.site/recodex-source.zip"
+          rm -rf /tmp/recodex-source
+          mkdir -p /tmp/recodex-source
+          unzip -q /tmp/recodex-source.zip -d /tmp/recodex-source
+          rsync -a --delete --exclude '.git/' --exclude '.github/' /tmp/recodex-source/ ./
+          git config user.name "SadXresto"
+          git config user.email "299255244+SadXresto@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Source tree is already current."
+          else
+            git commit -m "Import full RECODEX source tree"
+            git push
+          fi
