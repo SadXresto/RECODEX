@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECODEX downloads</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; background: #0a1020; color: #e6edf7; max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem; line-height: 1.5; }
+  h1 { color: #22d3ee; margin-bottom: .2rem; }
+  h2 { color: #a78bfa; margin-top: 2rem; font-size: 1.15rem; }
+  p, li { color: #b9c6dc; }
+  a { color: #22d3ee; }
+  code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88rem; }
+  code { background: #17233d; padding: .1rem .35rem; border-radius: 4px; color: #e6edf7; }
+  pre { background: #070d1a; border: 1px solid #26365a; border-radius: 10px; padding: 1rem; overflow-x: auto; color: #d7e3f4; }
+  .card { background: #111a2e; border: 1px solid #26365a; border-radius: 14px; padding: 1.1rem 1.3rem; margin: 1rem 0; }
+  .muted { color: #93a4c4; font-size: .85rem; }
+  ul { padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+<h1>RECODEX 1.0.0</h1>
+<p>Android reverse engineering studio — APK analyzer, Java (JADX) &amp; Smali viewer, translator, proto studio and code editor. Runs offline.</p>
+
+<div class="card">
+  <h2 style="margin-top:0">Linux desktop app (111 MB, 6 parts)</h2>
+  <p>Full standalone app folder with its own Java runtime. No Android SDK and no JDK needed to run it.</p>
+  <p>Download all 6 parts into one folder, then join them:</p>
+  <p>
+    <a href="./recodex-desktop-linux.zip.part-0" download>part-0</a> (20 MB) ·
+    <a href="./recodex-desktop-linux.zip.part-1" download>part-1</a> (20 MB) ·
+    <a href="./recodex-desktop-linux.zip.part-2" download>part-2</a> (20 MB) ·
+    <a href="./recodex-desktop-linux.zip.part-3" download>part-3</a> (20 MB) ·
+    <a href="./recodex-desktop-linux.zip.part-4" download>part-4</a> (20 MB) ·
+    <a href="./recodex-desktop-linux.zip.part-5" download>part-5</a> (6 MB)
+  </p>
+<pre>cat recodex-desktop-linux.zip.part-* &gt; recodex-desktop-linux.zip
+unzip recodex-desktop-linux.zip
+chmod +x RECODEX/bin/RECODEX
+./RECODEX/bin/RECODEX            # or: ./RECODEX/bin/RECODEX myapp.apk</pre>
+  <p class="muted">Parts are numbered 0 to 5, so <code>part-*</code> expands in order. Needs a Linux desktop session (X11 or Wayland) and OpenGL (libGL).<br>
+  SHA-256 of the joined zip: <code>cad0e548466510fabfa08cf024fde0625f6a23dcfd27378dcea0de8e0f3395cd</code></p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Android</h2>
+  <ul>
+    <li><a href="./recodex-1.0.0-release.apk" download>Android APK (15 MB, signed release)</a> — install with <code>adb install -r recodex-1.0.0-release.apk</code> or copy to the phone.</li>
+    <li><a href="./recodex-1.0.0.zip" download>Project source zip (0.5 MB)</a> — Android app + Linux desktop module + run.sh. Android build: <code>./run.sh apk</code>; Linux app: <code>./run.sh</code>.</li>
+  </ul>
+  <p class="muted">APK SHA-256: <code>c7f3f23ca47af969cbd447a2e7c227f28221926f61feb736ba962ed129fc9720</code><br>
+  Source zip SHA-256: <code>8eaa94ebd5ca1d87c3003847e9de19eda4899a0c780743ad47bab34e80f22b04</code></p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Build the Linux app from source</h2>
+  <p>Source on GitHub: <a href="https://github.com/SadXresto/RECODEX">https://github.com/SadXresto/RECODEX</a></p>
+<pre>git clone https://github.com/SadXresto/RECODEX.git
+cd RECODEX
+export JAVA_HOME=/path/to/jdk17
+./run.sh                 # start the Linux desktop app
+./run.sh myapp.apk       # start it with an APK open</pre>
+  <p>The desktop app reuses the same Kotlin core as the Android app. It reads APKs statically and never installs or runs them. Use it only for APPs you own or are allowed to inspect.</p>
+</div>
+</body>
+</html>
